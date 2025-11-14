@@ -1,0 +1,40 @@
+version: "3.8"
+services:
+  backend-node:
+    build: ./backend-node
+    container_name: backend-node
+    ports:
+      - "5000:5000"
+
+  backend-python:
+    build: ./backend-python
+    container_name: backend-python
+    ports:
+      - "5001:5001"
+
+  backend-java:
+    build: ./backend-java
+    container_name: backend-java
+    ports:
+      - "5002:5002"
+
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    depends_on:
+      - backend-node
+      - backend-python
+      - backend-java
+    ports:
+      - "8080:80"
+
+  proxy:
+    build: ./proxy
+    container_name: proxy
+    depends_on:
+      - frontend
+      - backend-node
+      - backend-python
+      - backend-java
+    ports:
+      - "80:80"

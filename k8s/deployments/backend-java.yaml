@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-java
+  namespace: msa
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend-java
+  template:
+    metadata:
+      labels:
+        app: backend-java
+    spec:
+      containers:
+        - name: backend-java
+          image: YOUR_DOCKERHUB/backend-java:latest
+          ports:
+            - containerPort: 5002
+          readinessProbe:
+            httpGet:
+              path: /api/java/health
+              port: 5002
+            initialDelaySeconds: 7
+          livenessProbe:
+            httpGet:
+              path: /api/java/health
+              port: 5002
+            initialDelaySeconds: 12
